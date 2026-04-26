@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Add Subscription</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--tg-theme-bg-color, #0f172a);
+            color: var(--tg-theme-text-color, #f8fafc);
+            margin: 0;
+            padding: 0;
+            /* Subtly animated gradient background for premium feel */
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            background-attachment: fixed;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+        }
+
+        /* Custom form inputs to match theme */
+        .premium-input {
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--tg-theme-text-color, #f8fafc);
+            transition: all 0.3s ease;
+        }
+        
+        .premium-input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 2px rgba(139, 92, 246, 0.2);
+            outline: none;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        /* Date picker icon color fix for dark mode */
+        ::-webkit-calendar-picker-indicator {
+            filter: invert(1);
+            opacity: 0.7;
+            cursor: pointer;
+        }
+
+        .gradient-text {
+            background: linear-gradient(to right, #a78bfa, #818cf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Interactive micro-animation */
+        .input-group {
+            transform: translateY(0);
+            transition: transform 0.2s ease;
+        }
+        .input-group:focus-within {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 pb-24 antialiased">
+
+    <!-- Header -->
+    <header class="mb-8 mt-2 text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-indigo-500/10 mb-4 ring-1 ring-indigo-500/20">
+            <svg class="w-8 h-8 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+            </svg>
+        </div>
+        <h1 class="text-3xl font-bold gradient-text">New Subscription</h1>
+        <p class="text-slate-400 mt-2 text-sm">Add a recurring payment to your tracker</p>
+    </header>
+
+    <!-- Main Form -->
+    <main class="max-w-md mx-auto space-y-5">
+        
+        <!-- Name Input -->
+        <div class="input-group glass-panel rounded-2xl p-5">
+            <label class="block text-sm font-medium text-slate-300 mb-2">Service Name</label>
+            <input type="text" id="sub_name" placeholder="Netflix, Spotify, Gym..." 
+                class="premium-input w-full rounded-xl px-4 py-3 text-base placeholder-slate-500">
+        </div>
+
+        <!-- Amount and Currency Row -->
+        <div class="flex space-x-3">
+            <div class="input-group glass-panel rounded-2xl p-5 flex-1">
+                <label class="block text-sm font-medium text-slate-300 mb-2">Amount</label>
+                <input type="number" id="sub_amount" placeholder="0.00" step="0.01" min="0.01"
+                    class="premium-input w-full rounded-xl px-4 py-3 text-base placeholder-slate-500">
+            </div>
+            
+            <div class="input-group glass-panel rounded-2xl p-5 w-1/3">
+                <label class="block text-sm font-medium text-slate-300 mb-2">Currency</label>
+                <select id="sub_currency" class="premium-input w-full rounded-xl px-3 py-3 text-base appearance-none">
+                    <option value="KZT">₸ KZT</option>
+                    <option value="RUB">₽ RUB</option>
+                    <option value="USD">$ USD</option>
+                    <option value="EUR">€ EUR</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Billing Cycle -->
+        <div class="input-group glass-panel rounded-2xl p-5">
+            <label class="block text-sm font-medium text-slate-300 mb-3">Billing Cycle</label>
+            <div class="grid grid-cols-2 gap-3">
+                <label class="relative">
+                    <input type="radio" name="sub_cycle" value="monthly" class="peer sr-only" checked>
+                    <div class="p-3 text-center rounded-xl cursor-pointer border border-transparent peer-checked:bg-indigo-500/20 peer-checked:border-indigo-500/50 peer-checked:text-indigo-300 bg-black/20 text-slate-400 transition-all font-medium">
+                        Monthly
+                    </div>
+                </label>
+                <label class="relative">
+                    <input type="radio" name="sub_cycle" value="yearly" class="peer sr-only">
+                    <div class="p-3 text-center rounded-xl cursor-pointer border border-transparent peer-checked:bg-indigo-500/20 peer-checked:border-indigo-500/50 peer-checked:text-indigo-300 bg-black/20 text-slate-400 transition-all font-medium">
+                        Yearly
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Next Payment Date -->
+        <div class="input-group glass-panel rounded-2xl p-5">
+            <label class="block text-sm font-medium text-slate-300 mb-2">Next Payment Date</label>
+            <input type="date" id="sub_date" 
+                class="premium-input w-full rounded-xl px-4 py-3 text-base">
+        </div>
+
+    </main>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        
+        // Expand the web app to full height
+        tg.expand();
+        
+        // Configure Main Button
+        tg.MainButton.text = "ADD SUBSCRIPTION";
+        tg.MainButton.color = "#6366f1"; // Indigo-500
+        tg.MainButton.textColor = "#ffffff";
+        tg.MainButton.show();
+
+        // Set default date to tomorrow
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('sub_date').valueAsDate = tomorrow;
+
+        // Input validation to enable/disable button
+        function checkInputs() {
+            const name = document.getElementById('sub_name').value.trim();
+            const amount = document.getElementById('sub_amount').value;
+            const date = document.getElementById('sub_date').value;
+            
+            if (name && amount && amount > 0 && date) {
+                tg.MainButton.enable();
+                tg.MainButton.setParams({color: "#6366f1", is_active: true});
+            } else {
+                tg.MainButton.disable();
+                tg.MainButton.setParams({color: "#3f3f46", is_active: false}); // Zinc-700
+            }
+        }
+
+        document.querySelectorAll('input, select').forEach(el => {
+            el.addEventListener('input', checkInputs);
+            el.addEventListener('change', checkInputs);
+        });
+
+        checkInputs(); // Initial check
+
+        // Handle Main Button Click
+        Telegram.WebApp.onEvent('mainButtonClicked', function() {
+            const name = document.getElementById('sub_name').value.trim();
+            const amount = parseFloat(document.getElementById('sub_amount').value);
+            const currency = document.getElementById('sub_currency').value;
+            const cycle = document.querySelector('input[name="sub_cycle"]:checked').value;
+            const date = document.getElementById('sub_date').value;
+
+            // Prepare data object
+            const data = {
+                name: name,
+                amount: amount,
+                currency: currency,
+                cycle: cycle,
+                date: date
+            };
+
+            // Send data back to the bot
+            tg.sendData(JSON.stringify(data));
+        });
+    </script>
+</body>
+</html>
